@@ -1,0 +1,11 @@
+{
+  "name": "foreman",
+  "owner": { "name": "MwangiGregory" },
+  "plugins": [
+    {
+      "name": "foreman",
+      "source": "./",
+      "description": "Skills that keep agent-written code no more complex than the requirements need."
+    }
+  ]
+}

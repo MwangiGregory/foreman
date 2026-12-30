@@ -1,0 +1,7 @@
+{
+  "name": "foreman",
+  "description": "Skills that keep agent-written code no more complex than the requirements need.",
+  "author": { "name": "MwangiGregory" },
+  "repository": "https://github.com/MwangiGregory/foreman",
+  "license": "MIT"
+}

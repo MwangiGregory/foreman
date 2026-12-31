@@ -8,9 +8,6 @@ user-invocable: false
 
 **The code carries the meaning.** A comment is the last resort, for what the code cannot say.
 
-A project's own written comment rules win over this file. Follow them where they speak, such as required doc comments, and
-use this file for the rest.
-
 ## Before writing a comment
 
 Try to make the code say it, in this order:

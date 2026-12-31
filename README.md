@@ -14,16 +14,15 @@ Then run `/foreman:setup` in each project.
 ## The flow
 
 ```
-idea ──> shape ──> spec + tickets ──┐
-           you decide here          ├──> anguka-nayo ──> pull request ──> you merge
-issue that is ready ────────────────┘    build, review, prove
+/foreman:flow <idea or issue>
+  grill, approve once ──> spec, tickets ──> build ──> review, proof ──> pull request
+  └── you decide here      └──────────────── runs on its own ────────────────┘
 ```
 
-After the start, you are asked only when a decision is missing. Work is saved on GitHub (issues, branch, pull request and
-one run note on the issue), so a fresh session can carry on. To run it from a bot, see
-[`docs/unattended.md`](docs/unattended.md).
+To carry on in a fresh session, run `/foreman:flow <spec issue number>`. The pull request stays a draft while anything is
+unproven. Your own skills, agents, files and MCP servers go in the `Load` table that setup writes.
 
-`shape` and `anguka-nayo` also need [Matt Pocock's skills](https://github.com/mattpocock/skills).
+`flow` and `anguka-nayo` also need [Matt Pocock's skills](https://github.com/mattpocock/skills).
 
 ## What is here
 
@@ -31,11 +30,11 @@ one run note on the issue), so a fresh session can carry on. To run it from a bo
 |---|---|
 | [`principles.md`](principles.md) | Short rules loaded into each project that runs setup |
 | `/foreman:setup` | Records a project's users, proof and testing rules |
-| `/foreman:shape` | Grills an idea into a spec and tickets |
-| `/foreman:anguka-nayo` | Takes an issue or spec to a reviewed pull request, which you merge |
+| `/foreman:flow` | Grills an idea, then takes it to a pull request with one approval |
+| `/foreman:anguka-nayo` | Takes one issue from plan to commit, with your approval |
 | `/foreman:trim` | Reports needless complexity and comments, without editing |
 | `/foreman:wantam` | Turns a repeated mistake into a check |
-| `builder`, `prover` | Subagents that build one ticket and prove the result |
+| `builder`, `prover` | Subagents that build tickets and prove the result |
 | `git` | Branch, commit and history rules, loaded by the agent before it uses them |
 | `code-comments` | Comment rules, loaded by the agent when it works on code |
 | `/foreman:cpp-conventions` | Reviews C++ against its conventions, which the agent also loads when it works on C++ |
@@ -85,6 +84,7 @@ If you already added it from GitHub, first run the command `/plugin marketplace 
 ## Planned
 
 - `safisha-rada`: scan a folder, group recurring smells and fix one pattern at a time.
+- Unattended mode for `anguka-nayo`: no approval stops, ends at a PR it never merges.
 
 ## Credit
 

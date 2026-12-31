@@ -107,5 +107,5 @@ Write the title as a Conventional Commit and the body with the `mattpocock-skill
 - **Left from review:** each finding not fixed, possible bugs first.
 - **Decisions:** choices you made that the issue did not.
 
-Mark the pull request ready when the checks pass and no question is open. Set the stage to `done` and report the link
-and what is unproven. If the user corrected the same thing twice, suggest `/foreman:wantam`.
+If anything is unproven, leave the pull request as a draft. Otherwise mark it ready, once the checks pass and no question
+is open. Set the stage to `done` and report the link and what is unproven. If the user corrected the same thing twice, suggest `/foreman:wantam`.

@@ -52,4 +52,5 @@ interface (**yes** or **no**). Name the code you read that proves it, such as th
 ## 4. Report
 
 Check each finding against the code yourself and drop those the code does not support. Show the rest, biggest saving
-first, then say how many you dropped. Ask which to fix.
+first, then say how many you dropped. Ask which to fix, unless the skill that
+called this one decides that.

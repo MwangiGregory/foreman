@@ -74,6 +74,16 @@ and follow the rules.
 - Mark constructors that take one argument `explicit`.
 - Create with `make_unique`, a container or a plain object, never plain `new` and `delete`.
 
+## Threads and lifetimes
+
+- Prefer not to share: give data to one thread, and pass copies or messages between threads.
+- Data that threads must share sits inside one type that does its own locking, with `scoped_lock`. Use `std::atomic` for
+  a single value.
+- A thread is owned like any resource: something stops it and waits for it before the data it uses goes away.
+- Break a `shared_ptr` cycle with `weak_ptr`.
+- Return a value, never a reference or view to a local.
+- Prefer a standard algorithm to a hand-written loop when it says what the loop is for.
+
 ## Interfaces
 
 - **Model the problem's values as types.** A value with a rule, a unit or an identity gets a type named in the problem's
@@ -124,7 +134,8 @@ Then:
   source folders. The config needs a recent `clang-tidy`: version 14 cannot read it.
 - To switch off a lint rule, do it on that one line, with the reason.
 - Warnings are errors for our own code, but not for outside libraries.
-- Tests run with the address and undefined-behaviour sanitizers on. For embedded projects, the core logic's tests run on the
+- Tests run with the address and undefined-behaviour sanitizers on, and code with threads also
+  runs with the thread sanitizer, in a separate build. For embedded projects, the core logic's tests run on the
   developer's computer.
 
 ## Before you finish

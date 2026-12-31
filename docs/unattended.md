@@ -12,14 +12,40 @@ that task. The `ready-for-agent` label marks issues that are ready.
 | Where it runs | How the question reaches you | How it carries on |
 |---|---|---|
 | Orca worker | `orca-ide orchestration ask`; the bot passes it on | Your answer wakes the worker |
-| Session with nobody there | A comment on the issue, plus the bot's message to you | Answer on the issue, then start it again |
+| Started by a bot, nobody there | A comment on the issue, plus the bot's message to you | Answer on the issue, then start it again |
+| No bot, nobody there | A comment on the issue, plus `orca bot post` from the bot named in the project's setup | Same |
 
 A fresh session picks up from the run note on the issue.
 
+`orca bot post` reaches you only when that bot has a paired Feishu, Telegram or iMessage chat.
+
+## One run per issue
+
+A run holds the ref `refs/foreman/lock/issue-<n>` on GitHub. A second run on the same issue stops. A run that crashes
+leaves its lock behind: the next run asks you, or delete it yourself with the command
+`gh api -X DELETE "repos/<owner>/<repo>/git/refs/foreman/lock/issue-<n>"`.
+
+## The bot's GitHub account
+
+A bot acts as its own GitHub account, not as you. Create it before the first run:
+
+1. A new GitHub account with its own email and two-factor sign-in. GitHub allows one free machine account beside your
+   own.
+2. Write access to each repo it works on.
+3. A classic access token with the `repo` and `workflow` scopes. A fine-grained token cannot reach another person's repo
+   as a collaborator.
+4. The bot's runs signed in as it: `GH_TOKEN` set to the token, `git` name and email set to the account's, and pushes
+   using its token or its own SSH key. An SSH remote with your key would still push as you.
+5. A rule on the default branch that requires your review, so the account cannot merge.
+
+Keep the token out of the repo. Orca's GitHub connector acts as you, so it does not do step 4. How to give one bot its
+own sign-in in Orca is not worked out yet.
+
 ## Starting from GitHub
 
-An Orca bot automation can start a run on a GitHub event. Know this first: the bot works as you, so **your own** labels
-and comments start nothing. A comment of yours that mentions the bot does ask it directly.
+An Orca bot automation can start a run on a GitHub event. Know this first: Orca ignores **your own** labels and comments, because
+its connector works as you. A comment of yours that mentions the bot does ask it directly. The bot account's comments may
+count as someone else's, so keep it out with `except=<bot account>` on comment rules.
 
 | You want | Use |
 |---|---|

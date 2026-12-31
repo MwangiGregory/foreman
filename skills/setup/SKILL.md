@@ -22,11 +22,13 @@ One question at a time, each with your suggested answer:
 3. **Proof:** what shows a change works for real? Which of that can an agent run, and which needs a person, such as a
    hardware test? Name the MCP tools it may use and what they cannot do, such as read a serial port.
 4. **Testing rules:** what gets a test, at what level, and what is not worth testing?
+5. **Notify:** which Orca bot messages you when a run has a question and nobody is there? It needs a paired Feishu,
+   Telegram or iMessage chat.
 
 ## 3. Write
 
 Show the draft, then write `docs/agents/foreman.md` with these headings: `People`, `Proof`, `Testing`, `Checks` (the
-commands), `Default branch`. Add one line to the agent instructions pointing to the file and saying when to read it.
+commands), `Default branch`, `Notify`. Add one line to the agent instructions pointing to the file and saying when to read it.
 
 ## 4. Load the principles
 

@@ -13,14 +13,34 @@ Needs the `tdd`, `code-review` and `pr` skills from `mattpocock-skills`. If one 
 **You coordinate.** Subagents read the code, edit it and run the long commands. You keep the issue, the ticket list and
 their short reports, which keeps this session small.
 
+## One run per issue
+
+Before anything else, fetch, then take the lock. For a sub-issue, lock its parent spec.
+
+```sh
+gh api -X POST "repos/{owner}/{repo}/git/refs" -f ref=refs/foreman/lock/issue-<n> -f sha=$(git rev-parse origin/<default branch>)
+```
+
+GitHub creates a ref only once, so `Reference already exists` means another run holds the issue. Unless `Running:` in the
+run note is your session ID, change nothing and stop. Say who holds it, and ask whether that run is dead the way
+[asking.md](asking.md) says, without editing the run note. Delete the lock only on a yes.
+
+Release it when your run ends: done, failed, or stopped on a question. An Orca worker waiting for an answer is still
+running, so it keeps the lock.
+
+```sh
+gh api -X DELETE "repos/{owner}/{repo}/git/refs/foreman/lock/issue-<n>"
+```
+
 ## The run note
 
 One comment on the issue holds what a fresh session needs. It starts with `<!-- foreman:run -->`. Trust only one written
-by the account `gh` is signed in as. Edit it after each step:
+by an account with write access to the repo. Edit it after each step:
 
 ```markdown
 <!-- foreman:run -->
 Stage: plan | build | review | prove | done
+Running: session ID of the run holding the lock
 Branch:
 Pull request:
 Tickets: a checklist
@@ -29,7 +49,7 @@ Open question:
 Findings left: from review
 ```
 
-**Always start here.** If the note exists, check it against the branch and the pull request, then carry on from its
+**With the lock, start here.** If the note exists, check it against the branch and the pull request, then carry on from its
 stage. Git wins where they differ.
 
 ## 1. Ready

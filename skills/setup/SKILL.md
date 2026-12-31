@@ -10,8 +10,8 @@ Write `docs/agents/foreman.md` for this project and load the principles.
 
 ## 1. Look first
 
-Read the README, agent instructions, docs, CI workflows and build files. Note the default branch, the check commands and
-any testing rules. Ask the user only what these cannot tell you.
+Read the README, agent instructions, docs, CI workflows and build files. Note the default branch, the check commands, any
+testing rules, and any MCP servers that build, run or document the project. Ask the user only what these cannot tell you.
 
 ## 2. Interview
 
@@ -20,7 +20,7 @@ One question at a time, each with your suggested answer:
 1. **Product user:** who uses what this project makes, and what does "good" mean to them?
 2. **Developer:** who reads and calls this code, and what does "good" mean to them?
 3. **Proof:** what shows a change works for real? Which of that can an agent run, and which needs a person, such as a
-   hardware test?
+   hardware test? Name the MCP tools it may use and what they cannot do, such as read a serial port.
 4. **Testing rules:** what gets a test, at what level, and what is not worth testing?
 
 ## 3. Write

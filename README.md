@@ -23,6 +23,8 @@ Then run `/foreman:setup` in each project.
 | `/foreman:trim` | Reports needless complexity and comments, without editing |
 | `/foreman:wantam` | Turns a repeated mistake into a check |
 | `code-comments` | Comment rules, loaded by the agent when it works on code |
+| `/foreman:cpp-conventions` | Reviews C++ against its conventions, which the agent also loads when it works on C++ |
+| `github-writing` | Rules for issues, pull requests and comments, loaded by the agent before it writes them |
 
 ## Planned
 
